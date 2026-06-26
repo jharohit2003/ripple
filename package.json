@@ -1,0 +1,77 @@
+{
+  "name": "@jharohit2003/ripple",
+  "version": "0.1.0",
+  "description": "Tiny mutation-based state manager with fine-grained path subscriptions and built-in time travel. Framework-agnostic core, React adapter included.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./persist": {
+      "types": "./dist/persist.d.ts",
+      "import": "./dist/persist.js",
+      "require": "./dist/persist.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "keywords": [
+    "state",
+    "state-management",
+    "store",
+    "reactive",
+    "proxy",
+    "undo",
+    "redo",
+    "time-travel",
+    "react",
+    "zustand-alternative"
+  ],
+  "author": "jharohit2003",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jharohit2003/ripple.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jharohit2003/ripple/issues"
+  },
+  "homepage": "https://github.com/jharohit2003/ripple#readme",
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "react": "^18.3.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
